@@ -18,22 +18,22 @@
         .spec-chip { font-size: 0.75rem; background: #f1f3f5; border-radius: 4px; padding: 2px 6px; display: inline-block; }
         .brand-pill { transition: all 0.2s ease; }
         .brand-pill:hover { border-color: #0d6efd !important; color: #0d6efd !important; background: #eef5ff !important; }
-        .footer-link { color: #adb5bd; text-decoration: none; }
-        .footer-link:hover { color: #fff; }
+        .footer-link { color: rgba(255, 255, 255, 0.82); text-decoration: none; transition: color 0.15s ease; }
+        .footer-link:hover { color: #ffc107; }
     </style>
     @yield('css')
 </head>
 <body class="d-flex flex-column min-vh-100">
     <!-- Top bar -->
-    <div class="bg-dark text-light py-1 small d-none d-md-block">
+    <div class="text-white py-1 small d-none d-md-block" style="background: linear-gradient(90deg, #0a3d91 0%, #0d6efd 55%, #0a58ca 100%);">
         <div class="container d-flex justify-content-between align-items-center">
             <div>
                 <i class="fa-solid fa-phone-volume text-warning me-1"></i> Hotline tư vấn: <strong>0909 123 456</strong>
-                <span class="mx-2 text-secondary">|</span>
-                <i class="fa-solid fa-shield-halved text-info me-1"></i> Cam kết 100% Laptop chính hãng, xuất hóa đơn VAT
+                <span class="mx-2 text-white-50">|</span>
+                <i class="fa-solid fa-shield-halved text-warning me-1"></i> Cam kết 100% Laptop chính hãng, xuất hóa đơn VAT
             </div>
             <div>
-                <i class="fa-solid fa-truck-fast text-success me-1"></i> Miễn phí giao hàng toàn quốc
+                <i class="fa-solid fa-truck-fast text-warning me-1"></i> Miễn phí giao hàng toàn quốc
             </div>
         </div>
     </div>
@@ -216,19 +216,19 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-dark text-light pt-5 pb-3 mt-auto">
+    <footer class="text-white pt-5 pb-3 mt-auto" style="background: linear-gradient(135deg, #072a66 0%, #0a47a9 55%, #0d6efd 100%);">
         <div class="container">
-            <div class="row g-4 pb-4 border-bottom border-secondary">
+            <div class="row g-4 pb-4 border-bottom border-white border-opacity-25">
                 <div class="col-lg-4">
                     <h5 class="fw-bold text-white mb-3">
-                        <i class="fa-solid fa-laptop-code text-primary me-1"></i> {{ config('app.name', 'LaptopShop') }}
+                        <i class="fa-solid fa-laptop-code text-warning me-1"></i> {{ config('app.name', 'LaptopShop') }}
                     </h5>
-                    <p class="small text-secondary mb-2">
+                    <p class="small text-white text-opacity-75 mb-2">
                         Hệ thống chuyên cung cấp Laptop Gaming, Văn phòng, Đồ họa & MacBook chính hãng. Đầy đủ chứng từ VAT và bảo hành theo Serial Number.
                     </p>
-                    <div class="small text-secondary">
-                        <div><i class="fa-solid fa-location-dot me-2"></i>18 Ung Văn Khiêm, TP. Long Xuyên, An Giang</div>
-                        <div><i class="fa-solid fa-phone me-2"></i>0909 123 456 | contact@laptopshop.vn</div>
+                    <div class="small text-white text-opacity-75">
+                        <div><i class="fa-solid fa-location-dot text-warning me-2"></i>18 Ung Văn Khiêm, TP. Long Xuyên, An Giang</div>
+                        <div><i class="fa-solid fa-phone text-warning me-2"></i>0909 123 456 | contact@laptopshop.vn</div>
                     </div>
                 </div>
 
@@ -262,8 +262,8 @@
                 </div>
             </div>
 
-            <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 small text-secondary">
-                <div>Bản quyền © {{ date('Y') }} <strong>{{ config('app.name', 'LaptopShop') }}</strong>. Đồ án Công nghệ Web PHP.</div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 small text-white text-opacity-75">
+                <div>Bản quyền © {{ date('Y') }} <strong class="text-white">{{ config('app.name', 'LaptopShop') }}</strong>. Đồ án Công nghệ Web PHP.</div>
                 <div>Laravel 12 • Bootstrap 5 • MySQL</div>
             </div>
         </div>
