@@ -36,7 +36,7 @@
                         <td class="text-center">{{ $loop->iteration }}</td>
                         <td class="text-center">
                             @if($value->hinhanh && file_exists(public_path('storage/' . $value->hinhanh)))
-                                <img src="{{ asset('storage/' . $value->hinhanh) }}" alt="{{ $value->tenhang }}" style="max-height: 36px; max-width: 80px; object-fit: contain;" />
+                                <img src="{{ asset('public/storage/' . $value->hinhanh) }}" alt="{{ $value->tenhang }}" style="max-height: 36px; max-width: 80px; object-fit: contain;" />
                             @else
                                 <span class="badge bg-light text-secondary border">{{ $value->tenhang }}</span>
                             @endif

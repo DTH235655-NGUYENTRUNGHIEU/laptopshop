@@ -27,7 +27,7 @@
                 <label class="form-label" for="hinhanh">Logo hãng sản xuất (bỏ trống nếu giữ nguyên)</label>
                 @if($hangsanxuat->hinhanh && file_exists(public_path('storage/' . $hangsanxuat->hinhanh)))
                     <div class="mb-2">
-                        <img src="{{ asset('storage/' . $hangsanxuat->hinhanh) }}" alt="{{ $hangsanxuat->tenhang }}" class="img-thumbnail" style="max-height: 60px;" />
+                        <img src="{{ asset('public/storage/' . $hangsanxuat->hinhanh) }}" alt="{{ $hangsanxuat->tenhang }}" class="img-thumbnail" style="max-height: 60px;" />
                     </div>
                 @endif
                 <input type="file" class="form-control @error('hinhanh') is-invalid @enderror" id="hinhanh" name="hinhanh" accept="image/*" />
