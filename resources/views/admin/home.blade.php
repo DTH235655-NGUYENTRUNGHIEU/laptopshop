@@ -24,8 +24,11 @@
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <div class="small text-uppercase opacity-75">Đơn hàng ({{ $donHangChoDuyet }} chờ duyệt)</div>
+                        <div class="small text-uppercase opacity-75">Đơn bán hàng ({{ $donHangChoDuyet }} chờ duyệt)</div>
                         <h4 class="fw-bold mb-0 mt-1">{{ $tongDonHang }}</h4>
+                        <div class="mt-1 opacity-75" style="font-size: 0.78rem;">
+                            Online: {{ $donOnlineCount }} • Tại quầy: {{ $donTaiQuayCount }}
+                        </div>
                     </div>
                     <i class="fa-solid fa-cart-shopping fa-2x opacity-50"></i>
                 </div>

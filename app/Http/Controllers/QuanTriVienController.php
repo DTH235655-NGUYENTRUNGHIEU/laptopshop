@@ -16,8 +16,12 @@ class QuanTriVienController extends Controller
         $doanhThuOnline = HoaDon::where('trangthai', 'da_thanh_toan')->whereNotNull('donhang_id')->sum('tongthanhtoan');
         $doanhThuTaiQuay = HoaDon::where('trangthai', 'da_thanh_toan')->whereNull('donhang_id')->sum('tongthanhtoan');
 
-        $tongDonHang = DonHang::count();
+        // Tổng đơn bán hàng = Đơn đặt Online + Hóa đơn bán trực tiếp tại quầy
+        $donOnlineCount = DonHang::count();
+        $donTaiQuayCount = HoaDon::whereNull('donhang_id')->count();
+        $tongDonHang = $donOnlineCount + $donTaiQuayCount;
         $donHangChoDuyet = DonHang::where('tinhtrang_id', 1)->count();
+
         $tongSanPham = SanPham::count();
         $tongKhachHang = User::where('role', 'user')->count();
         $lienHeChuaXuLy = LienHe::where('trangthai', 'chua_xuly')->count();
@@ -104,6 +108,8 @@ class QuanTriVienController extends Controller
             'tongDoanhThu',
             'doanhThuOnline',
             'doanhThuTaiQuay',
+            'donOnlineCount',
+            'donTaiQuayCount',
             'tongDonHang',
             'donHangChoDuyet',
             'tongSanPham',
