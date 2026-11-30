@@ -20,6 +20,32 @@
         .brand-pill:hover { border-color: #0d6efd !important; color: #0d6efd !important; background: #eef5ff !important; }
         .footer-link { color: rgba(255, 255, 255, 0.82); text-decoration: none; transition: color 0.15s ease; }
         .footer-link:hover { color: #ffc107; }
+
+        /* Nút cuộn lên đầu trang */
+        #btnBackToTop {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1030;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: all 0.25s ease;
+        }
+        #btnBackToTop.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        #btnBackToTop:hover {
+            transform: translateY(-3px);
+        }
     </style>
     @yield('css')
 </head>
@@ -269,7 +295,33 @@
         </div>
     </footer>
 
+    <!-- Nút lên đầu trang -->
+    <button type="button" id="btnBackToTop" class="btn btn-primary shadow" title="Lên đầu trang" aria-label="Lên đầu trang">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const btnBackToTop = document.getElementById('btnBackToTop');
+            if (!btnBackToTop) return;
+
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 300) {
+                    btnBackToTop.classList.add('show');
+                } else {
+                    btnBackToTop.classList.remove('show');
+                }
+            });
+
+            btnBackToTop.addEventListener('click', function () {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
     @yield('javascript')
 </body>
 </html>
