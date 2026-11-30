@@ -269,12 +269,36 @@ class SanPhamController extends Controller
     {
         $request->validate([
             'file_excel' => ['required', 'file', 'mimes:xlsx,xls,csv', 'max:4096'],
+        ], [
+            'file_excel.required' => 'Vui lòng chọn tệp Excel cần nhập.',
+            'file_excel.mimes' => 'Chỉ chấp nhận tệp định dạng .xlsx, .xls hoặc .csv.',
+            'file_excel.max' => 'Dung lượng tệp Excel không được vượt quá 4MB.',
         ]);
 
-        Excel::import(new SanPhamImport(), $request->file('file_excel'));
+        try {
+            $import = new SanPhamImport();
+            Excel::import($import, $request->file('file_excel'));
+        } catch (\Throwable $e) {
+            return redirect()->route('admin.sanpham')
+                ->with('error', 'Lỗi đọc tệp Excel: ' . $e->getMessage());
+        }
+
+        if ($import->soDongThanhCong === 0) {
+            $chiTietLoi = !empty($import->danhSachLoi)
+                ? ' Chi tiết: ' . implode(' | ', array_slice($import->danhSachLoi, 0, 3))
+                : ' Hãy đảm bảo dòng 1 chứa tên cột (tensanpham, loaisanpham_id, hangsanxuat_id...).';
+
+            return redirect()->route('admin.sanpham')
+                ->with('error', 'Không có sản phẩm nào được thêm.' . $chiTietLoi);
+        }
+
+        if (!empty($import->danhSachLoi)) {
+            return redirect()->route('admin.sanpham')
+                ->with('warning', "Đã nhập {$import->soDongThanhCong} sản phẩm, bỏ qua " . count($import->danhSachLoi) . ' dòng lỗi: ' . implode(' | ', array_slice($import->danhSachLoi, 0, 2)));
+        }
 
         return redirect()->route('admin.sanpham')
-            ->with('success', 'Đã nhập danh sách Sản phẩm từ Excel thành công.');
+            ->with('success', "Đã nhập thành công {$import->soDongThanhCong} sản phẩm từ Excel.");
     }
 
     public function getXuat()
