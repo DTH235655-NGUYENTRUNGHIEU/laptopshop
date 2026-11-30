@@ -2,14 +2,19 @@
 
 @section('content')
 <div class="card shadow-sm">
-    <div class="card-header d-flex justify-content-between align-items-center bg-white">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2 bg-white">
         <span class="fw-semibold">
             <i class="fa-solid fa-receipt text-primary me-1"></i>
             Danh sách Hóa đơn bán hàng ({{ $hoadon->total() }} hóa đơn)
         </span>
-        <a href="{{ route('admin.donhang') }}" class="btn btn-outline-primary btn-sm">
-            <i class="fa-solid fa-file-invoice"></i> Xuất HĐ từ Đơn hàng
-        </a>
+        <div class="d-flex gap-2">
+            <a href="{{ route('admin.hoadon.bantaiquay') }}" class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-cash-register"></i> Lập hóa đơn tại quầy
+            </a>
+            <a href="{{ route('admin.donhang') }}" class="btn btn-outline-primary btn-sm">
+                <i class="fa-solid fa-file-invoice"></i> Xuất HĐ từ Đơn hàng
+            </a>
+        </div>
     </div>
 
     <div class="card-body">

@@ -273,4 +273,133 @@ class HoaDonController extends Controller
         return redirect()->route('admin.hoadon.chitiet', ['id' => $id])
             ->with('success', 'Đã hủy hóa đơn "' . $soHoaDon . '" và hoàn trả số lượng tồn kho.');
     }
+
+    public function getBanTaiQuay()
+    {
+        $sanpham = SanPham::with('HangSanXuat')
+            ->where('trangthai', true)
+            ->where('soluong', '>', 0)
+            ->orderBy('tensanpham')
+            ->get();
+
+        $demHomNay = HoaDon::whereDate('created_at', today())->count() + 1;
+        $soHoaDonGoiY = 'HD' . date('Ymd') . '-' . str_pad((string) $demHomNay, 4, '0', STR_PAD_LEFT);
+
+        return view('admin.hoadon.ban_tai_quay', compact('sanpham', 'soHoaDonGoiY'));
+    }
+
+    public function postBanTaiQuay(Request $request)
+    {
+        $request->validate([
+            'sohoadon' => ['required', 'string', 'max:30', 'unique:hoadon,sohoadon'],
+            'ngaylaphoadon' => ['required', 'date'],
+            'ten_khachhang' => ['required', 'string', 'max:150'],
+            'sodienthoai' => ['required', 'string', 'max:20'],
+            'diachi' => ['required', 'string', 'max:255'],
+            'ten_congty' => ['nullable', 'string', 'max:255'],
+            'masothue' => ['nullable', 'string', 'max:30'],
+            'email_nhanhoadon' => ['nullable', 'email', 'max:150'],
+            'tiengiam' => ['nullable', 'integer', 'min:0'],
+            'thue_vat_phantram' => ['required', 'integer', 'min:0', 'max:20'],
+            'phuongthuc_thanhtoan' => ['required', 'in:TIENMAT,CHUYENKHOAN,QUETTHE,VNPAY,MOMO'],
+            'trangthai' => ['required', 'in:chua_thanh_toan,da_thanh_toan'],
+            'ghichu' => ['nullable', 'string'],
+            'sanpham_id' => ['required', 'array', 'min:1'],
+            'sanpham_id.*' => ['required', 'integer', 'exists:sanpham,id'],
+            'dongia' => ['required', 'array', 'min:1'],
+            'dongia.*' => ['required', 'integer', 'min:0'],
+            'serial_number' => ['nullable', 'array'],
+            'serial_number.*' => ['nullable', 'string', 'max:100'],
+        ], [
+            'sanpham_id.required' => 'Vui lòng chọn ít nhất 1 chiếc Laptop bán tại quầy.',
+        ]);
+
+        try {
+            $hoaDon = DB::transaction(function () use ($request) {
+                $dsSanPham = $request->input('sanpham_id', []);
+                $dsDonGia = $request->input('dongia', []);
+                $dsSerial = $request->input('serial_number', []);
+
+                // Gom tổng số lượng từng mẫu máy để kiểm tra và trừ tồn kho
+                $soLuongCanTru = [];
+                $tamTinh = 0;
+                foreach ($dsSanPham as $i => $spId) {
+                    $spId = (int) $spId;
+                    $gia = (int) ($dsDonGia[$i] ?? 0);
+                    $tamTinh += $gia;
+                    $soLuongCanTru[$spId] = ($soLuongCanTru[$spId] ?? 0) + 1;
+                }
+
+                $sanPhamMap = [];
+                foreach ($soLuongCanTru as $spId => $slBan) {
+                    $sp = SanPham::where('id', $spId)->lockForUpdate()->first();
+                    if (!$sp || $sp->soluong < $slBan) {
+                        $tenSp = $sp ? $sp->tensanpham : ('ID #' . $spId);
+                        throw new \RuntimeException('Không đủ tồn kho cho "' . $tenSp . '" (cần ' . $slBan . ', hiện chỉ còn ' . ($sp->soluong ?? 0) . ').');
+                    }
+                    $sp->decrement('soluong', $slBan);
+                    $sanPhamMap[$spId] = $sp;
+                }
+
+                $tienGiam = min((int) ($request->tiengiam ?? 0), $tamTinh);
+                $tienSauGiam = max(0, $tamTinh - $tienGiam);
+                $vatPhanTram = (int) $request->thue_vat_phantram;
+                $tienThueVat = (int) round($tienSauGiam * $vatPhanTram / 100);
+                $tongThanhToan = $tienSauGiam + $tienThueVat;
+                $ngayLap = Carbon::parse($request->ngaylaphoadon);
+
+                $hd = HoaDon::create([
+                    'sohoadon' => strtoupper(trim($request->sohoadon)),
+                    'donhang_id' => null, // Bán trực tiếp tại quầy
+                    'user_id' => null,
+                    'nhanvien_id' => Auth::id(),
+                    'ngaylaphoadon' => $ngayLap,
+                    'ten_khachhang' => trim($request->ten_khachhang),
+                    'sodienthoai' => trim($request->sodienthoai),
+                    'diachi' => trim($request->diachi),
+                    'ten_congty' => $request->ten_congty,
+                    'masothue' => $request->masothue,
+                    'email_nhanhoadon' => $request->email_nhanhoadon,
+                    'tamtinh' => $tamTinh,
+                    'tiengiam' => $tienGiam,
+                    'thue_vat_phantram' => $vatPhanTram,
+                    'tienthue_vat' => $tienThueVat,
+                    'tongthanhtoan' => $tongThanhToan,
+                    'phuongthuc_thanhtoan' => $request->phuongthuc_thanhtoan,
+                    'trangthai' => $request->trangthai,
+                    'ghichu' => $request->ghichu,
+                ]);
+
+                foreach ($dsSanPham as $i => $spId) {
+                    $sp = $sanPhamMap[(int) $spId];
+                    $gia = (int) ($dsDonGia[$i] ?? 0);
+                    $baoHanhThang = (int) ($sp->baohanh ?? 12);
+                    $hanBaoHanh = $ngayLap->copy()->addMonths($baoHanhThang)->toDateString();
+
+                    $sn = isset($dsSerial[$i]) && trim((string) $dsSerial[$i]) !== ''
+                        ? strtoupper(trim((string) $dsSerial[$i]))
+                        : ('SN-' . ($sp->masanpham ?? 'SP') . '-' . $hd->id . '-' . ($i + 1));
+
+                    HoaDon_ChiTiet::create([
+                        'hoadon_id' => $hd->id,
+                        'sanpham_id' => $sp->id,
+                        'tensanpham_luu' => $sp->tensanpham,
+                        'serial_number' => $sn,
+                        'soluong' => 1,
+                        'dongia' => $gia,
+                        'thanhtien' => $gia,
+                        'baohanh_thang' => $baoHanhThang,
+                        'han_baohanh' => $hanBaoHanh,
+                    ]);
+                }
+
+                return $hd;
+            });
+        } catch (\RuntimeException $e) {
+            return redirect()->back()->withInput()->with('error', $e->getMessage());
+        }
+
+        return redirect()->route('admin.hoadon.chitiet', ['id' => $hoaDon->id])
+            ->with('success', 'Đã lập hóa đơn bán tại quầy "' . $hoaDon->sohoadon . '" và trừ tồn kho thành công.');
+    }
 }

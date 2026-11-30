@@ -178,6 +178,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'role:admin,st
     Route::get('/hoadon/chitiet/{id}', [HoaDonController::class, 'getChiTiet'])->name('hoadon.chitiet');
     Route::get('/hoadon/in/{id}', [HoaDonController::class, 'getInHoaDon'])->name('hoadon.in');
     Route::post('/hoadon/huy/{id}', [HoaDonController::class, 'postHuy'])->name('hoadon.huy');
+    Route::get('/hoadon/ban-tai-quay', [HoaDonController::class, 'getBanTaiQuay'])->name('hoadon.bantaiquay');
+    Route::post('/hoadon/ban-tai-quay', [HoaDonController::class, 'postBanTaiQuay']);
 
     // --- Bán hàng: Quản lý phiếu bảo hành ---
     Route::get('/baohanh', [BaoHanhController::class, 'getDanhSach'])->name('baohanh');
