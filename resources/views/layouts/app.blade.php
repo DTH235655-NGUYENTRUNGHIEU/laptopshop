@@ -24,7 +24,7 @@
     @endphp
 
     <div id="app" class="container-fluid px-0">
-        <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background: linear-gradient(90deg, #0a47a9 0%, #0d6efd 55%, #1a7fff 100%);">
+       <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color: #1677ff;">
             <div class="container-fluid">
                 <a class="navbar-brand fw-bold" href="{{ ($isAdminArea && Route::has('admin.home')) ? route('admin.home') : url('/') }}">
                     <i class="fa-solid fa-laptop text-warning me-1"></i> {{ config('app.name', 'LaptopShop') }}
