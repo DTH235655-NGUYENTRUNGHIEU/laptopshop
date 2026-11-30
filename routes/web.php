@@ -119,34 +119,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'role:admin,st
     Route::get('/', [QuanTriVienController::class, 'getHome'])->name('home');
     Route::get('/home', [QuanTriVienController::class, 'getHome']);
 
-    // --- Cửa hàng: Loại sản phẩm ---
-    Route::get('/loaisanpham', [LoaiSanPhamController::class, 'getDanhSach'])->name('loaisanpham');
-    Route::get('/loaisanpham/them', [LoaiSanPhamController::class, 'getThem'])->name('loaisanpham.them');
-    Route::post('/loaisanpham/them', [LoaiSanPhamController::class, 'postThem']);
-    Route::get('/loaisanpham/sua/{id}', [LoaiSanPhamController::class, 'getSua'])->name('loaisanpham.sua');
-    Route::post('/loaisanpham/sua/{id}', [LoaiSanPhamController::class, 'postSua']);
-    Route::get('/loaisanpham/xoa/{id}', [LoaiSanPhamController::class, 'getXoa'])->name('loaisanpham.xoa');
-
-    // --- Cửa hàng: Hãng sản xuất (kèm Excel) ---
-    Route::get('/hangsanxuat', [HangSanXuatController::class, 'getDanhSach'])->name('hangsanxuat');
-    Route::get('/hangsanxuat/them', [HangSanXuatController::class, 'getThem'])->name('hangsanxuat.them');
-    Route::post('/hangsanxuat/them', [HangSanXuatController::class, 'postThem']);
-    Route::get('/hangsanxuat/sua/{id}', [HangSanXuatController::class, 'getSua'])->name('hangsanxuat.sua');
-    Route::post('/hangsanxuat/sua/{id}', [HangSanXuatController::class, 'postSua']);
-    Route::get('/hangsanxuat/xoa/{id}', [HangSanXuatController::class, 'getXoa'])->name('hangsanxuat.xoa');
-    Route::post('/hangsanxuat/nhap', [HangSanXuatController::class, 'postNhap'])->name('hangsanxuat.nhap');
-    Route::get('/hangsanxuat/xuat', [HangSanXuatController::class, 'getXuat'])->name('hangsanxuat.xuat');
-
-    // --- Cửa hàng: Sản phẩm (kèm Excel & ảnh phụ) ---
+    // --- Sản phẩm: Nhân viên (staff) chỉ được xem danh sách để tra cứu bán hàng ---
     Route::get('/sanpham', [SanPhamController::class, 'getDanhSach'])->name('sanpham');
-    Route::get('/sanpham/them', [SanPhamController::class, 'getThem'])->name('sanpham.them');
-    Route::post('/sanpham/them', [SanPhamController::class, 'postThem']);
-    Route::get('/sanpham/sua/{id}', [SanPhamController::class, 'getSua'])->name('sanpham.sua');
-    Route::post('/sanpham/sua/{id}', [SanPhamController::class, 'postSua']);
-    Route::get('/sanpham/xoa/{id}', [SanPhamController::class, 'getXoa'])->name('sanpham.xoa');
-    Route::get('/sanpham/xoa-anh-phu/{id}', [SanPhamController::class, 'getXoaAnhPhu'])->name('sanpham.xoaanhphu');
-    Route::post('/sanpham/nhap', [SanPhamController::class, 'postNhap'])->name('sanpham.nhap');
-    Route::get('/sanpham/xuat', [SanPhamController::class, 'getXuat'])->name('sanpham.xuat');
 
     // --- Cửa hàng: Tình trạng đơn hàng ---
     Route::get('/tinhtrang', [TinhTrangController::class, 'getDanhSach'])->name('tinhtrang');
@@ -171,7 +145,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'role:admin,st
     Route::post('/donhang/sua/{id}', [DonHangController::class, 'postSua']);
     Route::get('/donhang/xoa/{id}', [DonHangController::class, 'getXoa'])->name('donhang.xoa');
 
-    // --- Bán hàng: Hóa đơn bán hàng (xuất từ đơn hàng + in hóa đơn) ---
+    // --- Bán hàng: Hóa đơn bán hàng (xuất từ đơn hàng + bán tại quầy + in hóa đơn) ---
     Route::get('/hoadon', [HoaDonController::class, 'getDanhSach'])->name('hoadon');
     Route::get('/hoadon/lap/{donhang_id}', [HoaDonController::class, 'getLapHoaDon'])->name('hoadon.lap');
     Route::post('/hoadon/lap/{donhang_id}', [HoaDonController::class, 'postLapHoaDon']);
@@ -189,21 +163,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'role:admin,st
     Route::post('/baohanh/sua/{id}', [BaoHanhController::class, 'postSua']);
     Route::get('/baohanh/in/{id}', [BaoHanhController::class, 'getInPhieu'])->name('baohanh.in');
     Route::get('/baohanh/xoa/{id}', [BaoHanhController::class, 'getXoa'])->name('baohanh.xoa');
-
-    // --- Kho hàng: Nhà cung cấp ---
-    Route::get('/nhacungcap', [NhaCungCapController::class, 'getDanhSach'])->name('nhacungcap');
-    Route::get('/nhacungcap/them', [NhaCungCapController::class, 'getThem'])->name('nhacungcap.them');
-    Route::post('/nhacungcap/them', [NhaCungCapController::class, 'postThem']);
-    Route::get('/nhacungcap/sua/{id}', [NhaCungCapController::class, 'getSua'])->name('nhacungcap.sua');
-    Route::post('/nhacungcap/sua/{id}', [NhaCungCapController::class, 'postSua']);
-    Route::get('/nhacungcap/xoa/{id}', [NhaCungCapController::class, 'getXoa'])->name('nhacungcap.xoa');
-
-    // --- Kho hàng: Phiếu nhập kho ---
-    Route::get('/phieunhap', [PhieuNhapController::class, 'getDanhSach'])->name('phieunhap');
-    Route::get('/phieunhap/them', [PhieuNhapController::class, 'getThem'])->name('phieunhap.them');
-    Route::post('/phieunhap/them', [PhieuNhapController::class, 'postThem']);
-    Route::get('/phieunhap/chitiet/{id}', [PhieuNhapController::class, 'getChiTiet'])->name('phieunhap.chitiet');
-    Route::get('/phieunhap/xoa/{id}', [PhieuNhapController::class, 'getXoa'])->name('phieunhap.xoa');
 
     // --- Nội dung: Chủ đề bài viết ---
     Route::get('/chude', [ChuDeController::class, 'getDanhSach'])->name('chude');
@@ -250,8 +209,54 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'role:admin,st
     Route::post('/lienhe/sua/{id}', [LienHeController::class, 'postSua']);
     Route::get('/lienhe/xoa/{id}', [LienHeController::class, 'getXoa'])->name('lienhe.xoa');
 
-    // --- Hệ thống: Quản lý tài khoản (CHỈ ADMIN ĐƯỢC PHÉP) ---
+    // =====================================================================
+    // CHỈ ADMIN ĐƯỢC PHÉP TRUY CẬP & TÁC ĐỘNG DỮ LIỆU DANH MỤC, KHO, TÀI KHOẢN
+    // =====================================================================
     Route::middleware('role:admin')->group(function () {
+        // --- Cửa hàng: Loại sản phẩm ---
+        Route::get('/loaisanpham', [LoaiSanPhamController::class, 'getDanhSach'])->name('loaisanpham');
+        Route::get('/loaisanpham/them', [LoaiSanPhamController::class, 'getThem'])->name('loaisanpham.them');
+        Route::post('/loaisanpham/them', [LoaiSanPhamController::class, 'postThem']);
+        Route::get('/loaisanpham/sua/{id}', [LoaiSanPhamController::class, 'getSua'])->name('loaisanpham.sua');
+        Route::post('/loaisanpham/sua/{id}', [LoaiSanPhamController::class, 'postSua']);
+        Route::get('/loaisanpham/xoa/{id}', [LoaiSanPhamController::class, 'getXoa'])->name('loaisanpham.xoa');
+
+        // --- Cửa hàng: Hãng sản xuất (kèm Excel) ---
+        Route::get('/hangsanxuat', [HangSanXuatController::class, 'getDanhSach'])->name('hangsanxuat');
+        Route::get('/hangsanxuat/them', [HangSanXuatController::class, 'getThem'])->name('hangsanxuat.them');
+        Route::post('/hangsanxuat/them', [HangSanXuatController::class, 'postThem']);
+        Route::get('/hangsanxuat/sua/{id}', [HangSanXuatController::class, 'getSua'])->name('hangsanxuat.sua');
+        Route::post('/hangsanxuat/sua/{id}', [HangSanXuatController::class, 'postSua']);
+        Route::get('/hangsanxuat/xoa/{id}', [HangSanXuatController::class, 'getXoa'])->name('hangsanxuat.xoa');
+        Route::post('/hangsanxuat/nhap', [HangSanXuatController::class, 'postNhap'])->name('hangsanxuat.nhap');
+        Route::get('/hangsanxuat/xuat', [HangSanXuatController::class, 'getXuat'])->name('hangsanxuat.xuat');
+
+        // --- Cửa hàng: Thêm / Sửa / Xóa / Ảnh phụ / Excel Sản phẩm ---
+        Route::get('/sanpham/them', [SanPhamController::class, 'getThem'])->name('sanpham.them');
+        Route::post('/sanpham/them', [SanPhamController::class, 'postThem']);
+        Route::get('/sanpham/sua/{id}', [SanPhamController::class, 'getSua'])->name('sanpham.sua');
+        Route::post('/sanpham/sua/{id}', [SanPhamController::class, 'postSua']);
+        Route::get('/sanpham/xoa/{id}', [SanPhamController::class, 'getXoa'])->name('sanpham.xoa');
+        Route::get('/sanpham/xoa-anh-phu/{id}', [SanPhamController::class, 'getXoaAnhPhu'])->name('sanpham.xoaanhphu');
+        Route::post('/sanpham/nhap', [SanPhamController::class, 'postNhap'])->name('sanpham.nhap');
+        Route::get('/sanpham/xuat', [SanPhamController::class, 'getXuat'])->name('sanpham.xuat');
+
+        // --- Kho hàng: Nhà cung cấp ---
+        Route::get('/nhacungcap', [NhaCungCapController::class, 'getDanhSach'])->name('nhacungcap');
+        Route::get('/nhacungcap/them', [NhaCungCapController::class, 'getThem'])->name('nhacungcap.them');
+        Route::post('/nhacungcap/them', [NhaCungCapController::class, 'postThem']);
+        Route::get('/nhacungcap/sua/{id}', [NhaCungCapController::class, 'getSua'])->name('nhacungcap.sua');
+        Route::post('/nhacungcap/sua/{id}', [NhaCungCapController::class, 'postSua']);
+        Route::get('/nhacungcap/xoa/{id}', [NhaCungCapController::class, 'getXoa'])->name('nhacungcap.xoa');
+
+        // --- Kho hàng: Phiếu nhập kho ---
+        Route::get('/phieunhap', [PhieuNhapController::class, 'getDanhSach'])->name('phieunhap');
+        Route::get('/phieunhap/them', [PhieuNhapController::class, 'getThem'])->name('phieunhap.them');
+        Route::post('/phieunhap/them', [PhieuNhapController::class, 'postThem']);
+        Route::get('/phieunhap/chitiet/{id}', [PhieuNhapController::class, 'getChiTiet'])->name('phieunhap.chitiet');
+        Route::get('/phieunhap/xoa/{id}', [PhieuNhapController::class, 'getXoa'])->name('phieunhap.xoa');
+
+        // --- Hệ thống: Quản lý tài khoản ---
         Route::get('/nguoidung', [UserController::class, 'getDanhSach'])->name('nguoidung');
         Route::get('/nguoidung/them', [UserController::class, 'getThem'])->name('nguoidung.them');
         Route::post('/nguoidung/them', [UserController::class, 'postThem']);
