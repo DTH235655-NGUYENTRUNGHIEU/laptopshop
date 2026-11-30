@@ -170,7 +170,9 @@
                             <div class="invalid-feedback"><strong>{{ $message }}</strong></div>
                         @enderror
                     </div>
-                    <small class="text-muted">Mẹo: Bấm <strong>Xuất Excel</strong> trước để lấy file mẫu chuẩn 21 cột. Hệ thống tự cập nhật nếu trùng <code>masanpham</code> và thêm mới nếu khác mã.</small>
+                    <small class="text-muted d-block">
+                        Mẹo: Bấm <strong>Xuất Excel</strong> trước để lấy file mẫu chuẩn 21 cột (bắt buộc có <code>loaisanpham_id</code>, <code>hangsanxuat_id</code>, <code>masanpham</code>, <code>tensanpham</code>, <code>dongia</code>). Hệ thống tự cập nhật nếu trùng <code>masanpham</code> và thêm mới nếu khác mã.
+                    </small>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
@@ -180,4 +182,14 @@
         </div>
     </div>
 </form>
+@endsection
+
+@section('javascript')
+    @if($errors->has('file_excel'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                new bootstrap.Modal(document.getElementById('importModal')).show();
+            });
+        </script>
+    @endif
 @endsection
